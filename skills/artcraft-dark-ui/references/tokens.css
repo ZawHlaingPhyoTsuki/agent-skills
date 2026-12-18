@@ -1,0 +1,184 @@
+/*
+ * ArtCraft Dark UI tokens
+ * Extracted from EnvVault src/index.css and geometry from src/components/*.
+ * Tailwind CSS v4 + tw-animate-css. Fonts bundled locally via @fontsource.
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ArtCraft Launcher-inspired dark theme (dark-first). */
+:root {
+  /* Square chrome everywhere; only icon tiles use rounded-[10px]/rounded-[12px]. */
+  --radius: 0rem;
+
+  /* Surfaces */
+  --background: #0d0e11;        /* page background / status bar */
+  --foreground: #f2f3f5;
+  --card: #14161b;              /* cards / list panels / popovers / toasts */
+  --card-foreground: #f2f3f5;
+  --popover: #14161b;
+  --popover-foreground: #f2f3f5;
+
+  /* Controls */
+  --primary: #1e222d;           /* primary button / active segment / icon tiles */
+  --primary-foreground: #f2f3f5;
+  --secondary: #161920;         /* controls / inputs / inactive segments */
+  --secondary-foreground: #f2f3f5;
+  --muted: #161920;
+  --muted-foreground: #a0a3ac;  /* secondary text; /70 approximates #6e7380 micro labels */
+  --accent: #1e222d;            /* hover lift / selected surface */
+  --accent-foreground: #f2f3f5;
+
+  /* Semantic */
+  --destructive: #c45a5a;
+  --destructive-foreground: #f2f3f5;
+  --success: #4fa37a;
+  --success-foreground: #0d0e11;
+  --warning: #d39a4a;
+  --warning-foreground: #0d0e11;
+
+  /* Lines + focus */
+  --border: #2b3039;            /* container borders / dividers */
+  --input: #404957;             /* interactive control borders */
+  --ring: #5468ff;              /* accent: focus, active underlines, selected bar, revealed values, icon glyphs */
+
+  /* Sidebar / top bar shell */
+  --sidebar: #111216;
+  --sidebar-foreground: #f2f3f5;
+  --sidebar-border: #2b3039;
+  --sidebar-accent: #1e222d;
+  --sidebar-accent-foreground: #f2f3f5;
+
+  /* Geometry extracted from EnvVault component classes */
+  --topbar-height: 54px;
+  --toolbar-height: 60px;
+  --statusbar-height: 33px;
+  --sidebar-width: 260px;
+  --control-height: 36px;
+  --window-control-width: 46px;
+  --icon-tile-radius: 12px;
+  --icon-tile-size: 56px;
+  --row-tile-radius: 10px;
+  --row-tile-size: 44px;
+  --content-padding-x: 32px;
+  --content-padding-top: 30px;
+}
+
+.dark {
+  --background: #0d0e11;
+  --foreground: #f2f3f5;
+  --card: #14161b;
+  --card-foreground: #f2f3f5;
+  --popover: #14161b;
+  --popover-foreground: #f2f3f5;
+  --primary: #1e222d;
+  --primary-foreground: #f2f3f5;
+  --secondary: #161920;
+  --secondary-foreground: #f2f3f5;
+  --muted: #161920;
+  --muted-foreground: #a0a3ac;
+  --accent: #1e222d;
+  --accent-foreground: #f2f3f5;
+  --destructive: #c45a5a;
+  --destructive-foreground: #f2f3f5;
+  --success: #4fa37a;
+  --success-foreground: #0d0e11;
+  --warning: #d39a4a;
+  --warning-foreground: #0d0e11;
+  --border: #2b3039;
+  --input: #404957;
+  --ring: #5468ff;
+  --sidebar: #111216;
+  --sidebar-foreground: #f2f3f5;
+  --sidebar-border: #2b3039;
+  --sidebar-accent: #1e222d;
+  --sidebar-accent-foreground: #f2f3f5;
+}
+
+@theme inline {
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  --radius-3xl: 0rem;
+  --radius-4xl: 0rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    border-radius: 0;
+  }
+
+  ::selection {
+    background: #5468ff;
+    color: #f2f3f5;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--ring);
+    outline-offset: 1px;
+  }
+}
