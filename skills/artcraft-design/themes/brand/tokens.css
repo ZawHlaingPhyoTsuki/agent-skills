@@ -1,0 +1,290 @@
+/*
+ * ArtCraft Brand tokens (getartcraft.com marketing site)
+ * Extracted from https://getartcraft.com/ HTML + production CSS bundle
+ * (/_next/static/chunks/011_m20ld6yhf.css) on 2026-12-19.
+ *
+ * Tailwind CSS v4. No tailwind.config.js required.
+ * Values marked "approx" are engineered equivalents; "derived" is a
+ * contrast/accessibility fix documented in meta/contrast.md.
+ *
+ * Theme default:
+ * - Marketing pages: set <html lang="en" data-theme="light"> explicitly
+ *   (light-first, independent of OS preference; stored "dark" overrides).
+ * - Brand app shells: omit data-theme on first run so prefers-color-scheme
+ *   applies; a stored/toggled value overrides.
+ *
+ * Fonts: self-hosted on the site (Archivo wght 100-900 + wdth 62-125%,
+ * Inter 100-900, Geist Mono 100-900, Instrument Serif 400 + italic).
+ * Local install:
+ *   pnpm add @fontsource-variable/archivo @fontsource-variable/inter \
+ *            @fontsource-variable/geist-mono @fontsource/instrument-serif
+ */
+
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/* ---------------------------------------------------------------------------
+ * 1. Color tokens (exact site values; not shared with Launcher tokens)
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --bg: #f2f1ee;
+  --bg-raised: #faf9f7;
+  --bg-sunken: #e9e8e4;
+  --ink: #101014;
+  --ink-strong: #000000;
+  --muted: #1010149e;        /* ink @ 62% -> 5.08:1 on bg (informative text) */
+  --faint: #1010146b;        /* ink @ 42% -> 2.72:1 on bg: DECORATIVE-ONLY */
+  --line: #10101429;         /* ink @ 16% */
+  --line-strong: #10101466;  /* ink @ 40% */
+  --accent: #2d81ff;
+  --accent-ink: #1659c4;
+  --invert-bg: #101014;
+  --invert-fg: #f2f1ee;
+  --danger: #b3261e;
+  --selection-bg: #1659c4;   /* derived: --accent-ink for 6.1:1 with white */
+  --selection-fg: #ffffff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121316;
+  --bg-raised: #101014;
+  --bg-sunken: #060607;
+  --ink: #f2f1ee;
+  --ink-strong: #ffffff;
+  --muted: #f2f1ee99;        /* ink @ 60% -> 6.44:1 on bg (informative text) */
+  --faint: #f2f1ee61;        /* ink @ 38% -> 3.29:1 on bg: DECORATIVE-ONLY */
+  --line: #f2f1ee26;         /* ink @ 15% */
+  --line-strong: #f2f1ee66;  /* ink @ 40% */
+  --accent: #2d81ff;
+  --accent-ink: #74aaff;
+  --invert-bg: #ffffff;
+  --invert-fg: #0b0b0c;
+  --danger: #ff6259;
+  --selection-bg: #74aaff;   /* derived: --accent-ink, dark fg text */
+  --selection-fg: #0b0b0c;
+  color-scheme: dark;
+}
+
+/* System preference applies when no explicit theme is set (Brand app shells). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121316;
+    --bg-raised: #101014;
+    --bg-sunken: #060607;
+    --ink: #f2f1ee;
+    --ink-strong: #ffffff;
+    --muted: #f2f1ee99;
+    --faint: #f2f1ee61;
+    --line: #f2f1ee26;
+    --line-strong: #f2f1ee66;
+    --accent: #2d81ff;
+    --accent-ink: #74aaff;
+    --invert-bg: #ffffff;
+    --invert-fg: #0b0b0c;
+    --danger: #ff6259;
+    --selection-bg: #74aaff;
+    --selection-fg: #0b0b0c;
+    color-scheme: dark;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Brand constants (measured from site CSS/JS)
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --shell-max: 1280px;
+  --gutter-mobile: 1.5rem;    /* px-6 */
+  --gutter-desktop: 2.5rem;   /* md:px-10 */
+  --nav-height: 3rem;         /* min-h-12 */
+  --eyebrow-sticky-top: 3rem;
+
+  --control-compact: 2.25rem;   /* h-9 */
+  --control-default: 3rem;      /* h-12 hero/CTA */
+  --control-touch-min: 2.75rem; /* 44px mobile minimum */
+
+  --duration-fast: 150ms;
+  --duration-invert: 120ms;
+  --duration-hover: 300ms;
+  --duration-image: 500ms;
+  --duration-reveal: 900ms;
+  --duration-theme: 400ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-power2-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* approx */
+  --ease-power3-out: cubic-bezier(0.165, 0.84, 0.44, 1);  /* approx */
+
+  /* Tailwind default breakpoints, not overridden on the site:
+     sm 40rem · md 48rem · lg 64rem · xl 80rem · 2xl 96rem */
+
+  --radius: 0rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Tailwind v4 theme bridge
+ * ------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-invert-bg: var(--invert-bg);
+  --color-invert-fg: var(--invert-fg);
+  --color-danger: var(--danger);
+
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --radius-xs: 0rem;
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  --radius-3xl: 0rem;
+  --radius-4xl: 0rem;
+
+  --spacing: 0.25rem;
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --blur-sm: 8px;
+  --blur-md: 12px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Base layer
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background: var(--bg);
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    isolation: isolate;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Brand primitives (unlayered on the site, win over utilities)
+ * ------------------------------------------------------------------------- */
+
+/* Display face: Archivo 620 weight, 118% width (not plain bold). */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-stretch: 118%;
+}
+
+/* HUD / eyebrow micro-label: 11px Geist Mono uppercase, 0.15em tracking. */
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Hover/active inversion for nav pills, theme cells, compact controls. */
+.invert-block {
+  transition: background-color 120ms linear, color 120ms linear;
+}
+.invert-block:hover,
+.invert-block[data-active="true"] {
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. Theme switching
+ *    Storage key: localStorage("artcraft-theme") = "light" | "dark".
+ *    Toggle adds .theme-anim to <html> during the 400ms color swap.
+ * ------------------------------------------------------------------------- */
+
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #f2f1ee; }
+@property --bg-raised { syntax: "<color>"; inherits: true; initial-value: #faf9f7; }
+@property --bg-sunken { syntax: "<color>"; inherits: true; initial-value: #e9e8e4; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #101014; }
+@property --ink-strong { syntax: "<color>"; inherits: true; initial-value: #000000; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #1010149e; }
+@property --faint { syntax: "<color>"; inherits: true; initial-value: #1010146b; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #10101429; }
+@property --line-strong { syntax: "<color>"; inherits: true; initial-value: #10101466; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #2d81ff; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #1659c4; }
+@property --invert-bg { syntax: "<color>"; inherits: true; initial-value: #101014; }
+@property --invert-fg { syntax: "<color>"; inherits: true; initial-value: #f2f1ee; }
+@property --danger { syntax: "<color>"; inherits: true; initial-value: #b3261e; }
+
+html.theme-anim {
+  transition: --bg 0.4s, --bg-raised 0.4s, --bg-sunken 0.4s, --ink 0.4s,
+    --ink-strong 0.4s, --muted 0.4s, --faint 0.4s, --line 0.4s,
+    --line-strong 0.4s, --accent 0.4s, --accent-ink 0.4s, --invert-bg 0.4s,
+    --invert-fg 0.4s, --danger 0.4s;
+}
+html.theme-anim body * {
+  transition-duration: 0s !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. Reduced motion
+ * ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,7 +1,21 @@
 /*
- * ArtCraft Dark UI tokens
- * Extracted from EnvVault src/index.css and geometry from src/components/*.
+ * ArtCraft Launcher theme tokens (dark-only)
+ * Extracted from EnvVault src/index.css + geometry from src/components/*.
+ * Sibling to themes/brand/tokens.css — token names are NOT shared or aliased.
  * Tailwind CSS v4 + tw-animate-css. Fonts bundled locally via @fontsource.
+ *
+ * Fixes applied vs the original extraction:
+ * - Single :root block (the duplicated .dark override block was removed;
+ *   the theme is dark-only, so `.dark` only exists for dark: variants).
+ * - ::selection uses --selection-bg/--selection-fg, not raw hex; the
+ *   original #f2f3f5 on #5468ff was 3.94:1, so selection uses #3f52e0 (6.01:1).
+ * - --muted-foreground/70 (4.26:1 on bg, 4.15:1 on card) is DECORATIVE-ONLY.
+ *   Informative micro labels use full text-muted-foreground (7.66/7.18:1).
+ *   See meta/contrast.md.
+ *
+ * Fonts: pnpm add @fontsource/geist-sans @fontsource/geist-mono
+ * Fallback if a font package is missing: --font-sans falls back to
+ * ui-sans-serif/system-ui; --font-mono to ui-monospace/SFMono-Regular.
  */
 
 @import "tailwindcss";
@@ -15,7 +29,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ArtCraft Launcher-inspired dark theme (dark-first). */
+/* Dark-only Launcher palette. Add class="dark" to <html> for dark: variants. */
 :root {
   /* Square chrome everywhere; only icon tiles use rounded-[10px]/rounded-[12px]. */
   --radius: 0rem;
@@ -34,7 +48,7 @@
   --secondary: #161920;         /* controls / inputs / inactive segments */
   --secondary-foreground: #f2f3f5;
   --muted: #161920;
-  --muted-foreground: #a0a3ac;  /* secondary text; /70 approximates #6e7380 micro labels */
+  --muted-foreground: #a0a3ac;  /* secondary text; full value only for informative text */
   --accent: #1e222d;            /* hover lift / selected surface */
   --accent-foreground: #f2f3f5;
 
@@ -49,7 +63,11 @@
   /* Lines + focus */
   --border: #2b3039;            /* container borders / dividers */
   --input: #404957;             /* interactive control borders */
-  --ring: #5468ff;              /* accent: focus, active underlines, selected bar, revealed values, icon glyphs */
+  --ring: #5468ff;              /* focus, active underlines, selected bar, revealed values, icon glyphs */
+
+  /* Selection (derived contrast fix: white on #5468ff is 3.94:1) */
+  --selection-bg: #3f52e0;
+  --selection-fg: #ffffff;
 
   /* Sidebar / top bar shell */
   --sidebar: #111216;
@@ -71,40 +89,12 @@
   --row-tile-size: 44px;
   --content-padding-x: 32px;
   --content-padding-top: 30px;
-}
 
-.dark {
-  --background: #0d0e11;
-  --foreground: #f2f3f5;
-  --card: #14161b;
-  --card-foreground: #f2f3f5;
-  --popover: #14161b;
-  --popover-foreground: #f2f3f5;
-  --primary: #1e222d;
-  --primary-foreground: #f2f3f5;
-  --secondary: #161920;
-  --secondary-foreground: #f2f3f5;
-  --muted: #161920;
-  --muted-foreground: #a0a3ac;
-  --accent: #1e222d;
-  --accent-foreground: #f2f3f5;
-  --destructive: #c45a5a;
-  --destructive-foreground: #f2f3f5;
-  --success: #4fa37a;
-  --success-foreground: #0d0e11;
-  --warning: #d39a4a;
-  --warning-foreground: #0d0e11;
-  --border: #2b3039;
-  --input: #404957;
-  --ring: #5468ff;
-  --sidebar: #111216;
-  --sidebar-foreground: #f2f3f5;
-  --sidebar-border: #2b3039;
-  --sidebar-accent: #1e222d;
-  --sidebar-accent-foreground: #f2f3f5;
+  color-scheme: dark;
 }
 
 @theme inline {
+  --radius-xs: 0rem;
   --radius-sm: 0rem;
   --radius-md: 0rem;
   --radius-lg: 0rem;
@@ -143,7 +133,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
 
   --font-sans: "Geist Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @layer base {
@@ -173,12 +166,23 @@
   }
 
   ::selection {
-    background: #5468ff;
-    color: #f2f3f5;
+    background: var(--selection-bg);
+    color: var(--selection-fg);
   }
 
   :focus-visible {
     outline: 1px solid var(--ring);
     outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
